@@ -27,10 +27,8 @@ See `docs/DATA_ACCESS.md`. NHANES is public use. HRS data are obtained from the 
 
 ## Citation
 
-Please cite the associated article when available:
-
-> [Authors]. Cross-cohort replication of a low-range ANLR mortality gradient and external evaluation of five-year risk prediction. [Journal, year, DOI].
+The associated manuscript is currently under submission. Full citation information will be added after publication.
 
 ## License and contact
 
-Code is provided under the MIT License. Data retain the terms imposed by their original providers. Correspondence: `[lead author email]`.
+Code is provided under the MIT License. Data retain the terms imposed by their original providers. For correspondence regarding this repository, please use the contact information provided in the associated manuscript.

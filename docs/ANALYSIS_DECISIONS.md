@@ -38,3 +38,12 @@ Sensitivity specifications were assessed against three prespecified stability cr
 ## Data handling and governance
 
 Participant identifiers are retained as character values during joins (`SEQN` for NHANES; `HHID` and `PN` for HRS). Unknown, refused, and inapplicable values remain missing unless an official codebook explicitly defines another mapping. The analysis does not apply whole-table `na.omit()`. HRS assembly starts from the VBS cohort with left joins and produces aggregate outputs only.
+
+## Major-revision sensitivity and component analyses
+
+The major revision retained the locked 12-variable NHANES random survival forest (including blood urea nitrogen [BUN] among the 11 shared background predictors alongside ANLR) without refitting, HRS-derived imputation/scaling, tuning, recalibration, or cut-point search, and added four targeted analyses under `R/major_revision/`:
+
+1. **Follow-up and early-censoring audit:** Cycle-specific 60-month follow-up partitions in NHANES 2007–2018 and HRS prediction (`n = 3,842`) and association (`n = 3,699`) samples, plus HRS interview-to-VBS interval and 2022 Tracker endpoint-source distributions.
+2. **Harmonized common-core adjustment and fixed-sample HRS sensitivity:** Strict overlap of four covariates (`AGE`, marital status, family income-to-poverty ratio, and diabetes) fitted in NHANES (`n = 6,434`), the expanded HRS complete-case sample (`n = 3,711`; `634` deaths), and the exact fixed original HRS cohort-specific complete-case mask (`n = 3,699`; `631` deaths).
+3. **Mutually exclusive age-group association models:** Disjoint `50–59` year and `≥60` year strata fitted under the common-core specification in both cohorts.
+4. **Post-review component-representation comparison:** Four otherwise identical NHANES-trained random survival forests (`ANLR`, `albumin` alone, `NLR` alone, and `albumin + NLR` as separate predictors) sharing the same 11 background predictors (including BUN) and NHANES-derived preprocessing (`seed = 20260815`), evaluated externally in HRS (`n = 3,842`; `643` deaths) with `500` shared paired participant-level bootstrap resamples (`seed = 20260915`; intervals unadjusted for multiple comparisons).
